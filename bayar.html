@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kirim Hadiah - Syafira & Ridwan</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary-pink" href="index.html">S&R Wedding</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tentang.html">Tentang</a></li>
+                    <li class="nav-item"><a class="nav-link" href="katalog.html">Acara</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="bayar.html">Kirim Hadiah</a></li>
+                    <li class="nav-item"><a class="nav-link" href="kontak.html">Ucapan</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5" style="max-width: 600px;">
+        <div class="card p-4 custom-card">
+            <h3 class="fw-bold mb-4 text-center text-primary-pink">Amplop Digital / RSVP</h3>
+            <p class="text-center text-muted small mb-4">Silakan isi formulir konfirmasi kehadiran atau kirimkan tanda kasih Anda melalui rekening di bawah ini.</p>
+            
+            <div class="p-3 mb-4 text-center rounded text-white bg-primary-pink" style="border-radius:10px !important;">
+                <p class="mb-1 small">Transfer Bank BCA</p>
+                <h4 class="fw-bold mb-0">872-0918-221</h4>
+                <small>a.n Syafira Anindya</small>
+            </div>
+
+            <form id="rsvpForm">
+                <div class="mb-3">
+                    <label class="form-label fw-medium">Nama Tamu</label>
+                    <input type="text" class="form-control" required style="border-radius: 10px;">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-medium">Konfirmasi Kehadiran</label>
+                    <select class="form-select" id="statusHadir" required style="border-radius: 10px;">
+                        <option value="">-- Pilih Status --</option>
+                        <option value="Hadir">Ya, Saya Akan Hadir</option>
+                        <option value="Tidak Hadir">Maaf, Tidak Bisa Hadir</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-medium">Jumlah Tamu</label>
+                    <select class="form-select" style="border-radius: 10px;">
+                        <option>1 Orang</option>
+                        <option>2 Orang</option>
+                    </select>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-medium">Konfirmasi Kirim Hadiah (Opsional)</label>
+                    <input type="text" class="form-control" placeholder="Contoh: Nominal transfer / Kado barang" style="border-radius: 10px;">
+                </div>
+                <button type="submit" class="btn btn-pink w-100 py-2 fw-medium">Kirim Konfirmasi</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-1 fw-bold">Syafira & Ridwan &copy; 2026</p>
+            <small class="text-muted">Tugas UAS Front-End TIK - Undangan Digital Responsive</small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('rsvpForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const status = document.getElementById('statusHadir').value;
+            if (status === "Hadir") {
+                alert('Terima kasih! Konfirmasi kehadiran Anda berhasil dikirim. Sampai jumpa di hari bahagia kami!');
+            } else {
+                alert('Terima kasih atas konfirmasinya. Doa Anda sudah sangat berarti bagi kami!');
+            }
+            this.reset();
+        });
+    </script>
+</body>
+</html>
